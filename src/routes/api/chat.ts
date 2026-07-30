@@ -13,7 +13,7 @@ Branches: ${branches
   .join("; ")}
 Champion model: ${models.find((m) => m.best)?.name} at ${models.find((m) => m.best)?.accuracy}% accuracy.
 Open AI recommendations: ${recommendations
-  .map((r) => `${r.title} [${r.priority}] impact ₹${r.impact}L confidence ${r.confidence}%`)
+  .map((r) => `${r.title} [${r.priority}] savings ₹${(r.savings / 100000).toFixed(1)}L ROI ${r.roi}x confidence ${r.confidence}%`)
   .join("; ")}
 Active shipments: ${shipments.map((s) => `${s.id} ${s.from}→${s.to} ${s.progress}% eta ${s.eta} delay-risk ${s.delayRisk}%`).join("; ")}`;
 
