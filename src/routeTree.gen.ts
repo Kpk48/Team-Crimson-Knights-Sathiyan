@@ -13,11 +13,11 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as CopilotRouteImport } from './routes/copilot'
 import { Route as ForecastingRouteImport } from './routes/forecasting'
 import { Route as InventoryRouteImport } from './routes/inventory'
+import { Route as LoginRouteImport } from './routes/login'
 import { Route as LogisticsRouteImport } from './routes/logistics'
+import { Route as MlTrainingRouteImport } from './routes/ml-training'
 import { Route as NetworkRouteImport } from './routes/network'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
-import { Route as LoginRouteImport } from './routes/login'
-import { Route as MlTrainingRouteImport } from './routes/ml-training'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -39,9 +39,19 @@ const InventoryRoute = InventoryRouteImport.update({
   path: '/inventory',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LogisticsRoute = LogisticsRouteImport.update({
   id: '/logistics',
   path: '/logistics',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MlTrainingRoute = MlTrainingRouteImport.update({
+  id: '/ml-training',
+  path: '/ml-training',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NetworkRoute = NetworkRouteImport.update({
@@ -54,38 +64,28 @@ const ApiChatRoute = ApiChatRouteImport.update({
   path: '/api/chat',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LoginRoute = LoginRouteImport.update({
-  id: '/login',
-  path: '/login',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MlTrainingRoute = MlTrainingRouteImport.update({
-  id: '/ml-training',
-  path: '/ml-training',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/copilot': typeof CopilotRoute
   '/forecasting': typeof ForecastingRoute
   '/inventory': typeof InventoryRoute
+  '/login': typeof LoginRoute
   '/logistics': typeof LogisticsRoute
+  '/ml-training': typeof MlTrainingRoute
   '/network': typeof NetworkRoute
   '/api/chat': typeof ApiChatRoute
-  '/login': typeof LoginRoute
-  '/ml-training': typeof MlTrainingRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/copilot': typeof CopilotRoute
   '/forecasting': typeof ForecastingRoute
   '/inventory': typeof InventoryRoute
+  '/login': typeof LoginRoute
   '/logistics': typeof LogisticsRoute
+  '/ml-training': typeof MlTrainingRoute
   '/network': typeof NetworkRoute
   '/api/chat': typeof ApiChatRoute
-  '/login': typeof LoginRoute
-  '/ml-training': typeof MlTrainingRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -93,11 +93,11 @@ export interface FileRoutesById {
   '/copilot': typeof CopilotRoute
   '/forecasting': typeof ForecastingRoute
   '/inventory': typeof InventoryRoute
+  '/login': typeof LoginRoute
   '/logistics': typeof LogisticsRoute
+  '/ml-training': typeof MlTrainingRoute
   '/network': typeof NetworkRoute
   '/api/chat': typeof ApiChatRoute
-  '/login': typeof LoginRoute
-  '/ml-training': typeof MlTrainingRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -106,33 +106,33 @@ export interface FileRouteTypes {
     | '/copilot'
     | '/forecasting'
     | '/inventory'
+    | '/login'
     | '/logistics'
+    | '/ml-training'
     | '/network'
     | '/api/chat'
-    | '/login'
-    | '/ml-training'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/copilot'
     | '/forecasting'
     | '/inventory'
+    | '/login'
     | '/logistics'
+    | '/ml-training'
     | '/network'
     | '/api/chat'
-    | '/login'
-    | '/ml-training'
   id:
     | '__root__'
     | '/'
     | '/copilot'
     | '/forecasting'
     | '/inventory'
+    | '/login'
     | '/logistics'
+    | '/ml-training'
     | '/network'
     | '/api/chat'
-    | '/login'
-    | '/ml-training'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -140,11 +140,11 @@ export interface RootRouteChildren {
   CopilotRoute: typeof CopilotRoute
   ForecastingRoute: typeof ForecastingRoute
   InventoryRoute: typeof InventoryRoute
+  LoginRoute: typeof LoginRoute
   LogisticsRoute: typeof LogisticsRoute
+  MlTrainingRoute: typeof MlTrainingRoute
   NetworkRoute: typeof NetworkRoute
   ApiChatRoute: typeof ApiChatRoute
-  LoginRoute: typeof LoginRoute
-  MlTrainingRoute: typeof MlTrainingRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -177,11 +177,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof InventoryRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/logistics': {
       id: '/logistics'
       path: '/logistics'
       fullPath: '/logistics'
       preLoaderRoute: typeof LogisticsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ml-training': {
+      id: '/ml-training'
+      path: '/ml-training'
+      fullPath: '/ml-training'
+      preLoaderRoute: typeof MlTrainingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/network': {
@@ -198,20 +212,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiChatRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ml-training': {
-      id: '/ml-training'
-      path: '/ml-training'
-      fullPath: '/ml-training'
-      preLoaderRoute: typeof MlTrainingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
@@ -220,11 +220,11 @@ const rootRouteChildren: RootRouteChildren = {
   CopilotRoute: CopilotRoute,
   ForecastingRoute: ForecastingRoute,
   InventoryRoute: InventoryRoute,
+  LoginRoute: LoginRoute,
   LogisticsRoute: LogisticsRoute,
+  MlTrainingRoute: MlTrainingRoute,
   NetworkRoute: NetworkRoute,
   ApiChatRoute: ApiChatRoute,
-  LoginRoute: LoginRoute,
-  MlTrainingRoute: MlTrainingRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
