@@ -18,6 +18,7 @@ import {
 import { useEffect, useState, type ReactNode } from "react";
 import { EnterpriseBackground } from "@/components/atmosphere/EnterpriseBackground";
 import { Pill, StatusDot } from "@/components/iq/primitives";
+import { CommandCenter } from "@/components/iq/CommandCenter";
 import { branches } from "@/lib/dataset";
 import { cn } from "@/lib/utils";
 
@@ -188,6 +189,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen">
       <EnterpriseBackground />
+      <CommandCenter />
       <Sidebar />
       <div className="px-4 pb-10 lg:pl-[17.5rem] lg:pr-6">
         <TopBar />
