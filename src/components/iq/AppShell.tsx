@@ -23,11 +23,11 @@ import { cn } from "@/lib/utils";
 
 const NAV = [
   { to: "/", label: "Decision Hub", icon: Gauge, ready: true },
-  { to: "/forecasting", label: "Forecasting", icon: BrainCircuit, ready: false },
-  { to: "/inventory", label: "Inventory", icon: Boxes, ready: false },
-  { to: "/logistics", label: "Logistics", icon: Truck, ready: false },
-  { to: "/network", label: "Network Map", icon: Map, ready: false },
-  { to: "/copilot", label: "AI Copilot", icon: Bot, ready: false },
+  { to: "/forecasting", label: "Forecasting", icon: BrainCircuit, ready: true },
+  { to: "/inventory", label: "Inventory", icon: Boxes, ready: true },
+  { to: "/logistics", label: "Logistics", icon: Truck, ready: true },
+  { to: "/network", label: "Network Map", icon: Map, ready: true },
+  { to: "/copilot", label: "AI Copilot", icon: Bot, ready: true },
 ] as const;
 
 function LiveClock() {
