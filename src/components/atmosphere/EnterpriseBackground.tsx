@@ -12,31 +12,55 @@ export function EnterpriseBackground() {
   const nodeById = Object.fromEntries(nodes.map((n) => [n.id, n]));
 
   return (
-    <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-background">
+    <div
+      aria-hidden
+      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-background"
+    >
       {/* mesh gradient */}
       <div className="absolute inset-0" style={{ background: "var(--gradient-mesh)" }} />
 
       {/* aurora blobs */}
       <div
         className="absolute -left-40 top-[-10%] h-[38rem] w-[38rem] rounded-full opacity-40 blur-[120px]"
-        style={{ background: "var(--gradient-primary)", animation: "iq-drift 26s ease-in-out infinite" }}
+        style={{
+          background: "var(--gradient-primary)",
+          animation: "iq-drift 26s ease-in-out infinite",
+        }}
       />
       <div
         className="absolute right-[-12rem] top-[18%] h-[32rem] w-[32rem] rounded-full opacity-30 blur-[130px]"
-        style={{ background: "var(--gradient-secondary)", animation: "iq-drift 34s ease-in-out infinite reverse" }}
+        style={{
+          background: "var(--gradient-secondary)",
+          animation: "iq-drift 34s ease-in-out infinite reverse",
+        }}
       />
       <div
         className="absolute bottom-[-14rem] left-1/3 h-[34rem] w-[34rem] rounded-full opacity-25 blur-[140px]"
-        style={{ background: "var(--gradient-success)", animation: "iq-drift 42s ease-in-out infinite" }}
+        style={{
+          background: "var(--gradient-success)",
+          animation: "iq-drift 42s ease-in-out infinite",
+        }}
       />
 
       {/* digital grid + hex pattern */}
       <svg className="absolute inset-0 h-full w-full opacity-[0.16]">
         <defs>
           <pattern id="iq-grid" width="56" height="56" patternUnits="userSpaceOnUse">
-            <path d="M56 0H0V56" fill="none" stroke="currentColor" strokeWidth="0.6" className="text-muted-foreground" />
+            <path
+              d="M56 0H0V56"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="0.6"
+              className="text-muted-foreground"
+            />
           </pattern>
-          <pattern id="iq-hex" width="60" height="52" patternUnits="userSpaceOnUse" patternTransform="scale(1.6)">
+          <pattern
+            id="iq-hex"
+            width="60"
+            height="52"
+            patternUnits="userSpaceOnUse"
+            patternTransform="scale(1.6)"
+          >
             <path
               d="M15 0 L45 0 L60 26 L45 52 L15 52 L0 26 Z"
               fill="none"
@@ -183,7 +207,8 @@ export function EnterpriseBackground() {
       <div
         className="absolute inset-y-[-30%] left-0 w-[26rem] opacity-25 blur-3xl"
         style={{
-          background: "linear-gradient(90deg, transparent, oklch(0.72 0.13 210 / 0.5), transparent)",
+          background:
+            "linear-gradient(90deg, transparent, oklch(0.72 0.13 210 / 0.5), transparent)",
           animation: "iq-sweep 18s ease-in-out infinite",
         }}
       />
@@ -198,7 +223,10 @@ export function EnterpriseBackground() {
       />
       <div
         className="absolute inset-0"
-        style={{ background: "radial-gradient(120% 90% at 50% 0%, transparent 40%, oklch(0.16 0.021 265 / 0.85) 100%)" }}
+        style={{
+          background:
+            "radial-gradient(120% 90% at 50% 0%, transparent 40%, oklch(0.16 0.021 265 / 0.85) 100%)",
+        }}
       />
     </div>
   );

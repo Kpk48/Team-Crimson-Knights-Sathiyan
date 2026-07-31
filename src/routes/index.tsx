@@ -14,7 +14,8 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "InventoryIQ AI — Enterprise Decision Intelligence" },
       {
         property: "og:description",
-        content: "AI-powered demand forecasting, inventory optimization and logistics intelligence.",
+        content:
+          "AI-powered demand forecasting, inventory optimization and logistics intelligence.",
       },
     ],
   }),

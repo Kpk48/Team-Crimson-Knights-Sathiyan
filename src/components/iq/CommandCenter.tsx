@@ -1,6 +1,17 @@
 import { useEffect, useState } from "react";
 import { Command } from "cmdk";
-import { Search, BrainCircuit, Activity, Settings, Users, LogOut, Command as CommandIcon, Map as MapIcon, Database, Box } from "lucide-react";
+import {
+  Search,
+  BrainCircuit,
+  Activity,
+  Settings,
+  Users,
+  LogOut,
+  Command as CommandIcon,
+  Map as MapIcon,
+  Database,
+  Box,
+} from "lucide-react";
 import { useNavigate } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -29,14 +40,14 @@ export function CommandCenter() {
   return (
     <AnimatePresence>
       {open && (
-        <Command.Dialog 
-          open={open} 
-          onOpenChange={setOpen} 
+        <Command.Dialog
+          open={open}
+          onOpenChange={setOpen}
           label="Global Command Menu"
           className="fixed inset-0 z-50 flex items-start justify-center pt-[15vh]"
         >
           {/* Backdrop */}
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -54,9 +65,9 @@ export function CommandCenter() {
             <div className="glass rounded-xl shadow-[var(--shadow-glow)] overflow-hidden border border-primary/20">
               <div className="flex items-center border-b border-border px-4 py-3 bg-surface/50">
                 <Search className="mr-3 h-5 w-5 text-primary" />
-                <Command.Input 
-                  autoFocus 
-                  placeholder="Type a command or search..." 
+                <Command.Input
+                  autoFocus
+                  placeholder="Type a command or search..."
                   className="flex-1 bg-transparent outline-none text-foreground placeholder:text-muted-foreground font-mono text-sm"
                 />
                 <kbd className="ml-2 rounded-md bg-muted px-2 py-1 text-xs font-mono text-muted-foreground border border-border">
@@ -69,29 +80,35 @@ export function CommandCenter() {
                   No results found.
                 </Command.Empty>
 
-                <Command.Group heading={<div className="px-3 py-2 text-xs font-semibold text-muted-foreground uppercase tracking-wider">Pages</div>}>
-                  <Command.Item 
+                <Command.Group
+                  heading={
+                    <div className="px-3 py-2 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+                      Pages
+                    </div>
+                  }
+                >
+                  <Command.Item
                     onSelect={() => runCommand(() => navigate({ to: "/" }))}
                     className="flex cursor-pointer items-center rounded-lg px-3 py-2.5 text-sm hover:bg-primary/20 hover:text-primary aria-selected:bg-primary/20 aria-selected:text-primary transition-colors"
                   >
                     <Activity className="mr-3 h-4 w-4" />
                     Dashboard
                   </Command.Item>
-                  <Command.Item 
+                  <Command.Item
                     onSelect={() => runCommand(() => navigate({ to: "/inventory" }))}
                     className="flex cursor-pointer items-center rounded-lg px-3 py-2.5 text-sm hover:bg-primary/20 hover:text-primary aria-selected:bg-primary/20 aria-selected:text-primary transition-colors"
                   >
                     <Box className="mr-3 h-4 w-4" />
                     Inventory
                   </Command.Item>
-                  <Command.Item 
+                  <Command.Item
                     onSelect={() => runCommand(() => navigate({ to: "/network" }))}
                     className="flex cursor-pointer items-center rounded-lg px-3 py-2.5 text-sm hover:bg-primary/20 hover:text-primary aria-selected:bg-primary/20 aria-selected:text-primary transition-colors"
                   >
                     <MapIcon className="mr-3 h-4 w-4" />
                     Network Map
                   </Command.Item>
-                  <Command.Item 
+                  <Command.Item
                     onSelect={() => runCommand(() => navigate({ to: "/ml-training" }))}
                     className="flex cursor-pointer items-center rounded-lg px-3 py-2.5 text-sm hover:bg-primary/20 hover:text-primary aria-selected:bg-primary/20 aria-selected:text-primary transition-colors"
                   >
@@ -100,15 +117,21 @@ export function CommandCenter() {
                   </Command.Item>
                 </Command.Group>
 
-                <Command.Group heading={<div className="px-3 py-2 text-xs font-semibold text-muted-foreground uppercase tracking-wider mt-4">System</div>}>
-                  <Command.Item 
+                <Command.Group
+                  heading={
+                    <div className="px-3 py-2 text-xs font-semibold text-muted-foreground uppercase tracking-wider mt-4">
+                      System
+                    </div>
+                  }
+                >
+                  <Command.Item
                     onSelect={() => runCommand(() => {})}
                     className="flex cursor-pointer items-center rounded-lg px-3 py-2.5 text-sm hover:bg-primary/20 hover:text-primary aria-selected:bg-primary/20 aria-selected:text-primary transition-colors"
                   >
                     <Settings className="mr-3 h-4 w-4" />
                     Settings
                   </Command.Item>
-                  <Command.Item 
+                  <Command.Item
                     onSelect={() => runCommand(() => navigate({ to: "/login" }))}
                     className="flex cursor-pointer items-center rounded-lg px-3 py-2.5 text-sm hover:bg-destructive/20 hover:text-destructive aria-selected:bg-destructive/20 aria-selected:text-destructive transition-colors"
                   >

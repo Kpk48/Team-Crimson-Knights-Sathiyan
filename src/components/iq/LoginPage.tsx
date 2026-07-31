@@ -76,9 +76,7 @@ export function LoginPage() {
 
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <label className="text-sm font-medium text-secondary-foreground">
-                    Password
-                  </label>
+                  <label className="text-sm font-medium text-secondary-foreground">Password</label>
                   <a href="#" className="text-xs text-primary hover:underline">
                     Forgot password?
                   </a>
@@ -126,7 +124,10 @@ export function LoginPage() {
           <div className="mt-8 text-center text-xs text-muted-foreground">
             Protected by Enterprise-grade encryption.
             <br />
-            Need access? <a href="#" className="text-primary hover:underline">Contact IT Support</a>
+            Need access?{" "}
+            <a href="#" className="text-primary hover:underline">
+              Contact IT Support
+            </a>
           </div>
         </div>
       </motion.div>

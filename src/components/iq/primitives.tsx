@@ -7,7 +7,11 @@ export function GlassPanel({
   className,
   glow = false,
   ...rest
-}: { children: ReactNode; className?: string; glow?: boolean } & React.HTMLAttributes<HTMLDivElement>) {
+}: {
+  children: ReactNode;
+  className?: string;
+  glow?: boolean;
+} & React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
       className={cn(
@@ -20,7 +24,10 @@ export function GlassPanel({
       <span
         aria-hidden
         className="pointer-events-none absolute inset-x-0 top-0 h-px opacity-70"
-        style={{ background: "linear-gradient(90deg, transparent, oklch(0.98 0.005 250 / 0.45), transparent)" }}
+        style={{
+          background:
+            "linear-gradient(90deg, transparent, oklch(0.98 0.005 250 / 0.45), transparent)",
+        }}
       />
       {children}
     </div>
@@ -40,7 +47,9 @@ export function SectionHeading({
     <div className="mb-4 flex items-end justify-between gap-4">
       <div>
         {eyebrow && (
-          <p className="numeric text-[10px] uppercase tracking-[0.22em] text-muted-foreground">{eyebrow}</p>
+          <p className="numeric text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
+            {eyebrow}
+          </p>
         )}
         <h2 className="mt-1 text-lg font-semibold tracking-tight text-foreground">{title}</h2>
       </div>
@@ -98,7 +107,13 @@ export function Sparkline({ points, tone = "primary" }: { points: number[]; tone
         </linearGradient>
       </defs>
       <path d={`${path} L100 32 L0 32 Z`} fill={`url(#${id})`} />
-      <path d={path} fill="none" stroke={`var(--${tone})`} strokeWidth="1.6" strokeLinecap="round" />
+      <path
+        d={path}
+        fill="none"
+        stroke={`var(--${tone})`}
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
     </svg>
   );
 }
@@ -110,7 +125,10 @@ export function StatusDot({ tone }: { tone: "success" | "warning" | "critical" |
         className="absolute inline-flex h-full w-full rounded-full opacity-60"
         style={{ background: `var(--${tone})`, animation: "iq-pulse-ring 2.4s ease-out infinite" }}
       />
-      <span className="relative inline-flex h-2 w-2 rounded-full" style={{ background: `var(--${tone})` }} />
+      <span
+        className="relative inline-flex h-2 w-2 rounded-full"
+        style={{ background: `var(--${tone})` }}
+      />
     </span>
   );
 }

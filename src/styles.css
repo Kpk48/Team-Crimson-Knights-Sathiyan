@@ -1,6 +1,7 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "leaflet/dist/leaflet.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -92,17 +93,15 @@
   --gradient-success: linear-gradient(135deg, oklch(0.72 0.16 163), oklch(0.72 0.13 210));
   --gradient-warning: linear-gradient(135deg, oklch(0.77 0.16 74), oklch(0.68 0.19 40));
   --gradient-critical: linear-gradient(135deg, oklch(0.64 0.22 25), oklch(0.63 0.2 340));
-  --gradient-mesh: radial-gradient(
-      60rem 40rem at 12% -10%,
-      oklch(0.62 0.19 279 / 0.28),
-      transparent 60%
-    ),
+  --gradient-mesh:
+    radial-gradient(60rem 40rem at 12% -10%, oklch(0.62 0.19 279 / 0.28), transparent 60%),
     radial-gradient(50rem 35rem at 95% 0%, oklch(0.72 0.13 210 / 0.22), transparent 60%),
     radial-gradient(45rem 40rem at 70% 110%, oklch(0.63 0.2 300 / 0.18), transparent 60%);
 
   --glass-blur: 28px;
   --shadow-glass: 0 24px 60px -24px oklch(0.1 0.03 265 / 0.9);
-  --shadow-glow: 0 0 0 1px oklch(0.62 0.19 279 / 0.35), 0 18px 50px -18px oklch(0.62 0.19 279 / 0.55);
+  --shadow-glow:
+    0 0 0 1px oklch(0.62 0.19 279 / 0.35), 0 18px 50px -18px oklch(0.62 0.19 279 / 0.55);
 }
 
 .dark {

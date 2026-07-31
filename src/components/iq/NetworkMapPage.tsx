@@ -35,7 +35,11 @@ export function NetworkMapPage() {
         <FadeIn delay={0.05}>
           <GlassPanel glow className="p-4">
             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-border bg-[oklch(0.16_0.02_265_/_0.35)]">
-              <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full" preserveAspectRatio="none">
+              <svg
+                viewBox="0 0 100 100"
+                className="absolute inset-0 h-full w-full"
+                preserveAspectRatio="none"
+              >
                 <defs>
                   <linearGradient id="lane" x1="0" y1="0" x2="1" y2="0">
                     <stop offset="0%" stopColor="var(--primary)" stopOpacity="0.1" />
@@ -43,7 +47,12 @@ export function NetworkMapPage() {
                     <stop offset="100%" stopColor="var(--primary)" stopOpacity="0.1" />
                   </linearGradient>
                   <pattern id="grid" width="5" height="5" patternUnits="userSpaceOnUse">
-                    <path d="M5 0 L0 0 0 5" fill="none" stroke="oklch(0.98 0.005 250 / 0.045)" strokeWidth="0.2" />
+                    <path
+                      d="M5 0 L0 0 0 5"
+                      fill="none"
+                      stroke="oklch(0.98 0.005 250 / 0.045)"
+                      strokeWidth="0.2"
+                    />
                   </pattern>
                 </defs>
                 <rect width="100" height="100" fill="url(#grid)" />
@@ -63,7 +72,10 @@ export function NetworkMapPage() {
                         strokeWidth={highlight ? 0.7 : 0.35}
                         strokeDasharray="2 2"
                         opacity={highlight ? 1 : 0.5}
-                        style={{ animation: `iq-dash 3s linear infinite`, animationDelay: `${i * 0.2}s` }}
+                        style={{
+                          animation: `iq-dash 3s linear infinite`,
+                          animationDelay: `${i * 0.2}s`,
+                        }}
                       />
                     </g>
                   );
@@ -106,7 +118,9 @@ export function NetworkMapPage() {
                     <span
                       className={cn(
                         "numeric absolute left-4 top-1/2 -translate-y-1/2 whitespace-nowrap text-[9px] uppercase tracking-widest transition-opacity",
-                        isActive ? "text-foreground opacity-100" : "text-muted-foreground opacity-60",
+                        isActive
+                          ? "text-foreground opacity-100"
+                          : "text-muted-foreground opacity-60",
                       )}
                     >
                       {b.id}
@@ -126,7 +140,8 @@ export function NetworkMapPage() {
                   <p className="text-xs font-semibold">{active.name}</p>
                 </div>
                 <p className="numeric mt-1 text-[10px] text-muted-foreground">
-                  {active.city}, {active.state} · health {active.health}% · util {active.utilization}%
+                  {active.city}, {active.state} · health {active.health}% · util{" "}
+                  {active.utilization}%
                 </p>
               </motion.div>
             </div>
@@ -136,7 +151,9 @@ export function NetworkMapPage() {
         <FadeIn delay={0.1}>
           <div className="space-y-4">
             <GlassPanel className="p-5">
-              <p className="numeric text-[10px] uppercase tracking-[0.22em] text-muted-foreground">Selected node</p>
+              <p className="numeric text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
+                Selected node
+              </p>
               <h3 className="mt-1 text-xl font-semibold tracking-tight">{active.name}</h3>
               <p className="text-xs text-muted-foreground">
                 {active.city}, {active.state}
@@ -148,8 +165,13 @@ export function NetworkMapPage() {
                   { label: "Revenue", value: `₹${active.revenue}Cr` },
                   { label: "Active SKUs", value: active.skus.toLocaleString("en-IN") },
                 ].map((m) => (
-                  <div key={m.label} className="rounded-xl border border-border bg-white/[0.03] p-3">
-                    <p className="text-[10px] uppercase tracking-wider text-muted-foreground">{m.label}</p>
+                  <div
+                    key={m.label}
+                    className="rounded-xl border border-border bg-white/[0.03] p-3"
+                  >
+                    <p className="text-[10px] uppercase tracking-wider text-muted-foreground">
+                      {m.label}
+                    </p>
                     <p className="numeric mt-1 text-lg font-semibold">{m.value}</p>
                   </div>
                 ))}

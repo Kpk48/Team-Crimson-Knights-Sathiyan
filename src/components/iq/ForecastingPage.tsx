@@ -35,7 +35,9 @@ export function ForecastingPage() {
                   onClick={() => setHorizon(h)}
                   className={cn(
                     "numeric rounded-lg px-3 py-1 text-[11px] transition-colors",
-                    horizon === h ? "text-primary-foreground" : "text-muted-foreground hover:text-foreground",
+                    horizon === h
+                      ? "text-primary-foreground"
+                      : "text-muted-foreground hover:text-foreground",
                   )}
                   style={horizon === h ? { background: "var(--gradient-primary)" } : undefined}
                 >
@@ -65,8 +67,17 @@ export function ForecastingPage() {
                     </linearGradient>
                   </defs>
                   <CartesianGrid stroke="oklch(0.98 0.005 250 / 0.06)" vertical={false} />
-                  <XAxis dataKey="month" tick={{ fontSize: 11, fill: "var(--muted-foreground)" }} axisLine={false} tickLine={false} />
-                  <YAxis tick={{ fontSize: 11, fill: "var(--muted-foreground)" }} axisLine={false} tickLine={false} />
+                  <XAxis
+                    dataKey="month"
+                    tick={{ fontSize: 11, fill: "var(--muted-foreground)" }}
+                    axisLine={false}
+                    tickLine={false}
+                  />
+                  <YAxis
+                    tick={{ fontSize: 11, fill: "var(--muted-foreground)" }}
+                    axisLine={false}
+                    tickLine={false}
+                  />
                   <Tooltip
                     contentStyle={{
                       background: "oklch(0.18 0.02 265 / 0.92)",
@@ -77,8 +88,20 @@ export function ForecastingPage() {
                   />
                   <Area dataKey="upper" stroke="none" fill="url(#band)" />
                   <Area dataKey="lower" stroke="none" fill="oklch(0.06 0.01 265 / 0.9)" />
-                  <Line dataKey="predicted" stroke="var(--primary)" strokeWidth={2} dot={false} strokeDasharray="5 4" />
-                  <Line dataKey="actual" stroke="var(--success)" strokeWidth={2.4} dot={false} connectNulls={false} />
+                  <Line
+                    dataKey="predicted"
+                    stroke="var(--primary)"
+                    strokeWidth={2}
+                    dot={false}
+                    strokeDasharray="5 4"
+                  />
+                  <Line
+                    dataKey="actual"
+                    stroke="var(--success)"
+                    strokeWidth={2.4}
+                    dot={false}
+                    connectNulls={false}
+                  />
                 </AreaChart>
               </ResponsiveContainer>
             </div>
@@ -98,8 +121,17 @@ export function ForecastingPage() {
                     </linearGradient>
                   </defs>
                   <CartesianGrid stroke="oklch(0.98 0.005 250 / 0.06)" vertical={false} />
-                  <XAxis dataKey="day" tick={{ fontSize: 10, fill: "var(--muted-foreground)" }} axisLine={false} tickLine={false} />
-                  <YAxis tick={{ fontSize: 10, fill: "var(--muted-foreground)" }} axisLine={false} tickLine={false} />
+                  <XAxis
+                    dataKey="day"
+                    tick={{ fontSize: 10, fill: "var(--muted-foreground)" }}
+                    axisLine={false}
+                    tickLine={false}
+                  />
+                  <YAxis
+                    tick={{ fontSize: 10, fill: "var(--muted-foreground)" }}
+                    axisLine={false}
+                    tickLine={false}
+                  />
                   <Tooltip
                     contentStyle={{
                       background: "oklch(0.18 0.02 265 / 0.92)",
@@ -108,7 +140,12 @@ export function ForecastingPage() {
                       fontSize: 12,
                     }}
                   />
-                  <Area dataKey="demand" stroke="var(--accent)" strokeWidth={2} fill="url(#pulse)" />
+                  <Area
+                    dataKey="demand"
+                    stroke="var(--accent)"
+                    strokeWidth={2}
+                    fill="url(#pulse)"
+                  />
                 </AreaChart>
               </ResponsiveContainer>
             </div>
@@ -143,7 +180,10 @@ export function ForecastingPage() {
                   {models.map((m) => (
                     <tr
                       key={m.name}
-                      className={cn("border-t border-border transition-colors hover:bg-white/[0.04]", m.best && "bg-primary/[0.07]")}
+                      className={cn(
+                        "border-t border-border transition-colors hover:bg-white/[0.04]",
+                        m.best && "bg-primary/[0.07]",
+                      )}
                     >
                       <td className="px-4 py-3 text-xs font-medium">
                         <span className="flex items-center gap-2">
@@ -157,7 +197,9 @@ export function ForecastingPage() {
                       <td className="numeric px-4 py-3 text-xs">{m.mape}%</td>
                       <td className="numeric px-4 py-3 text-xs">{m.r2}</td>
                       <td className="numeric px-4 py-3 text-xs">{m.accuracy}%</td>
-                      <td className="numeric px-4 py-3 text-xs text-muted-foreground">{m.trainingSeconds}s</td>
+                      <td className="numeric px-4 py-3 text-xs text-muted-foreground">
+                        {m.trainingSeconds}s
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -182,7 +224,9 @@ export function ForecastingPage() {
                 <div key={f.feature}>
                   <div className="flex items-center justify-between text-[11px]">
                     <span>{f.feature}</span>
-                    <span className="numeric text-muted-foreground">{(f.weight * 100).toFixed(0)}%</span>
+                    <span className="numeric text-muted-foreground">
+                      {(f.weight * 100).toFixed(0)}%
+                    </span>
                   </div>
                   <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-white/10">
                     <motion.div

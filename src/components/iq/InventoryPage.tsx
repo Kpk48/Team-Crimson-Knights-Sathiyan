@@ -26,7 +26,8 @@ export function InventoryPage() {
       .sort((a, b) => {
         const av = a[sort.key];
         const bv = b[sort.key];
-        if (typeof av === "string" && typeof bv === "string") return av.localeCompare(bv) * sort.dir;
+        if (typeof av === "string" && typeof bv === "string")
+          return av.localeCompare(bv) * sort.dir;
         return ((av as number) - (bv as number)) * sort.dir;
       });
   }, [query, status, sort]);
@@ -94,7 +95,9 @@ export function InventoryPage() {
                   onClick={() => setStatus(s)}
                   className={cn(
                     "rounded-lg px-2.5 py-1 text-[11px] transition-colors",
-                    status === s ? "text-primary-foreground" : "text-muted-foreground hover:text-foreground",
+                    status === s
+                      ? "text-primary-foreground"
+                      : "text-muted-foreground hover:text-foreground",
                   )}
                   style={status === s ? { background: "var(--gradient-primary)" } : undefined}
                 >
@@ -108,19 +111,24 @@ export function InventoryPage() {
             <table className="w-full min-w-[760px] border-collapse text-sm">
               <thead className="sticky top-0 z-10 bg-[oklch(0.16_0.02_265_/_0.92)] backdrop-blur">
                 <tr className="text-left text-[10px] uppercase tracking-widest text-muted-foreground">
-                  {([
-                    ["sku", "SKU"],
-                    [null, "Product"],
-                    [null, "Branch"],
-                    ["onHand", "On hand"],
-                    ["cover", "Cover"],
-                    ["velocity", "Velocity"],
-                    [null, "12w trend"],
-                    [null, "Status"],
-                  ] as Array<[SortKey | null, string]>).map(([key, label]) => (
+                  {(
+                    [
+                      ["sku", "SKU"],
+                      [null, "Product"],
+                      [null, "Branch"],
+                      ["onHand", "On hand"],
+                      ["cover", "Cover"],
+                      ["velocity", "Velocity"],
+                      [null, "12w trend"],
+                      [null, "Status"],
+                    ] as Array<[SortKey | null, string]>
+                  ).map(([key, label]) => (
                     <th key={label} className="whitespace-nowrap px-4 py-3 font-medium">
                       {key ? (
-                        <button onClick={() => toggleSort(key)} className="flex items-center gap-1 hover:text-foreground">
+                        <button
+                          onClick={() => toggleSort(key)}
+                          className="flex items-center gap-1 hover:text-foreground"
+                        >
                           {label} <ArrowUpDown className="h-3 w-3" />
                         </button>
                       ) : (
@@ -132,18 +140,28 @@ export function InventoryPage() {
               </thead>
               <tbody>
                 {rows.map((r) => (
-                  <tr key={r.sku} className="border-t border-border transition-colors hover:bg-white/[0.04]">
-                    <td className="numeric whitespace-nowrap px-4 py-3 text-xs text-muted-foreground">{r.sku}</td>
+                  <tr
+                    key={r.sku}
+                    className="border-t border-border transition-colors hover:bg-white/[0.04]"
+                  >
+                    <td className="numeric whitespace-nowrap px-4 py-3 text-xs text-muted-foreground">
+                      {r.sku}
+                    </td>
                     <td className="px-4 py-3">
                       <p className="text-xs font-medium">{r.name}</p>
                       <p className="text-[10px] text-muted-foreground">{r.category}</p>
                     </td>
                     <td className="numeric px-4 py-3 text-xs">{r.branch}</td>
-                    <td className="numeric px-4 py-3 text-xs">{r.onHand.toLocaleString("en-IN")}</td>
+                    <td className="numeric px-4 py-3 text-xs">
+                      {r.onHand.toLocaleString("en-IN")}
+                    </td>
                     <td className="numeric px-4 py-3 text-xs">{r.cover}d</td>
                     <td className="numeric px-4 py-3 text-xs">{r.velocity}/d</td>
                     <td className="w-28 px-4 py-3">
-                      <Sparkline points={r.trend} tone={r.status === "Low" ? "critical" : "primary"} />
+                      <Sparkline
+                        points={r.trend}
+                        tone={r.status === "Low" ? "critical" : "primary"}
+                      />
                     </td>
                     <td className="px-4 py-3">
                       <Pill tone={statusTone(r.status) as "success"}>{r.status}</Pill>
@@ -152,7 +170,10 @@ export function InventoryPage() {
                 ))}
                 {rows.length === 0 && (
                   <tr>
-                    <td colSpan={8} className="px-4 py-10 text-center text-xs text-muted-foreground">
+                    <td
+                      colSpan={8}
+                      className="px-4 py-10 text-center text-xs text-muted-foreground"
+                    >
                       No SKUs match the current filters.
                     </td>
                   </tr>

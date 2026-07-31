@@ -8,10 +8,14 @@ export const Route = createFileRoute("/inventory")({
       { title: "Inventory Positions — InventoryIQ AI" },
       {
         name: "description",
-        content: "SKU-level inventory positions, stock cover, velocity and status across every branch in the network.",
+        content:
+          "SKU-level inventory positions, stock cover, velocity and status across every branch in the network.",
       },
       { property: "og:title", content: "Inventory Positions — InventoryIQ AI" },
-      { property: "og:description", content: "SKU-level stock cover, velocity and replenishment status by branch." },
+      {
+        property: "og:description",
+        content: "SKU-level stock cover, velocity and replenishment status by branch.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
