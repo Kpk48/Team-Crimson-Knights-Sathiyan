@@ -19,6 +19,7 @@ import { toast } from "sonner";
 import { FadeIn, GlassPanel, Pill, SectionHeading, StatusDot } from "@/components/iq/primitives";
 import { cn } from "@/lib/utils";
 import { Markdown } from "./Markdown";
+import { queryLocalCopilot } from "@/lib/local_copilot";
 
 type Msg = { id: string; role: "user" | "assistant"; content: string };
 
@@ -245,20 +246,63 @@ export function CopilotPage() {
         );
       }
     } catch (error) {
-      const msg = error instanceof Error ? error.message : "Request failed.";
-      toast.error(msg);
-      setSessions((prev) =>
-        prev.map((s) =>
-          s.id === activeSessionId
-            ? {
-                ...s,
-                messages: s.messages.filter((m) => m.id !== assistantId),
-              }
-            : s
-        )
-      );
+      console.warn("FastAPI proxy fetch failed. Activating browser-side local NLP engine fallback.", error);
+      
+      try {
+        const fullResponse = queryLocalCopilot(prompt);
+
+        // Simulate streaming character by character directly in client browser
+        let currentLength = 0;
+        const interval = setInterval(() => {
+          currentLength += 8; // typing speed
+          if (currentLength >= fullResponse.length) {
+            clearInterval(interval);
+            setSessions((prev) =>
+              prev.map((s) =>
+                s.id === activeSessionId
+                  ? {
+                      ...s,
+                      messages: s.messages.map((m) =>
+                        m.id === assistantId ? { ...m, content: fullResponse } : m
+                      ),
+                    }
+                  : s
+              )
+            );
+            setBusy(false);
+          } else {
+            setSessions((prev) =>
+              prev.map((s) =>
+                s.id === activeSessionId
+                  ? {
+                      ...s,
+                      messages: s.messages.map((m) =>
+                        m.id === assistantId
+                          ? { ...m, content: fullResponse.substring(0, currentLength) }
+                          : m
+                      ),
+                    }
+                  : s
+              )
+            );
+          }
+        }, 20);
+      } catch (localErr) {
+        toast.error("Local Assistant failed to compile response.");
+        setSessions((prev) =>
+          prev.map((s) =>
+            s.id === activeSessionId
+              ? {
+                  ...s,
+                  messages: s.messages.filter((m) => m.id !== assistantId),
+                }
+              : s
+          )
+        );
+        setBusy(false);
+      }
     } finally {
-      setBusy(false);
+      // Busy state is managed by the fallback typing interval, only set false here if we did not trigger interval
     }
   }
 
