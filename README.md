@@ -612,5 +612,5 @@ cd <repository-name>
 npm i
 npm run dev
 
-hi da kumar
+hi da praveen
 ```
